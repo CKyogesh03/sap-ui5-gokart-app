@@ -1,0 +1,168 @@
+
+USER: http://localhost:4004/odata/v4/go-kart/Users
+{
+  "username": "john_doe",
+  "mobile": "9876543210"
+}
+{
+  "username": "jagdeesh",
+  "mobile": "9876543211"
+}
+{
+  "username": "balaji",
+  "mobile": "9876543212"
+}
+
+---
+PRODUCT: http://localhost:4004/odata/v4/go-kart/Products
+
+{
+  "name": "iPhone 15",
+  "imageUrl": "https://example.com/iphone15.jpg",
+  "summary": "Apple smartphone",
+  "description": "Latest Apple iPhone with A17 chip",
+  "category": "ELECTRONICS",
+  "subCategory": "MOBILE",
+  "currency_code": "USD",
+  "price": 999,
+  "stocks": 50
+}
+
+
+{
+  "name": "Samsung Smart TV",
+  "imageUrl": "https://example.com/samsung-tv.jpg",
+  "summary": "55 inch Smart TV",
+  "description": "4K UHD Smart LED TV",
+  "category": "ELECTRONICS",
+  "subCategory": "TV",
+  "currency_code": "USD",
+  "price": 699,
+  "stocks": 20
+}
+
+
+{
+  "name": "Men Casual Shirt",
+  "imageUrl": "https://example.com/shirt.jpg",
+  "summary": "Cotton shirt",
+  "description": "Slim fit cotton casual shirt",
+  "category": "FASHION",
+  "subCategory": "MEN",
+  "currency_code": "USD",
+  "price": 49,
+  "stocks": 100
+}
+
+{
+  "name": "Fresh Apples",
+  "imageUrl": "https://example.com/apples.jpg",
+  "summary": "Organic apples",
+  "description": "Fresh red organic apples (1kg)",
+  "category": "GROCERY",
+  "subCategory": "FRUITS",
+  "currency_code": "USD",
+  "price": 5.99,
+  "stocks": 200
+}
+
+{
+  "name": "Clean Code",
+  "imageUrl": "https://example.com/cleancode.jpg",
+  "summary": "Programming book",
+  "description": "A Handbook of Agile Software Craftsmanship",
+  "category": "BOOKS",
+  "subCategory": "ACCESSORIES",
+  "currency_code": "USD",
+  "price": 39.99,
+  "stocks": 30
+}
+
+===============
+CART: http://localhost:4004/odata/v4/go-kart/Carts
+
+{
+  "user_ID": "2efc1cae-c30e-4470-a8f5-ff56718eca3b",
+  "deliveryCost": 30,
+  "totalAmount": 0
+}
+
+================
+CART ITEM: http://localhost:4004/odata/v4/go-kart/CartItems
+
+{
+  "cart_ID": "5c469730-c959-4a0f-b166-7687f2a86891",
+  "product_ID": "0433a4e5-630f-4266-b4d3-dd53396c8e3b",
+  "quantity": 2,
+  "unitPrice": 699,
+  "totalPrice": 1398
+}
+
+{
+  "cart_ID": "5c469730-c959-4a0f-b166-7687f2a86891",
+  "product_ID": "2c9dab72-f147-41ad-8ab2-586ff632feb0",
+  "quantity": 3,
+  "unitPrice": 999,
+  "totalPrice": 2997
+}
+
+{
+  "cart_ID": "5c469730-c959-4a0f-b166-7687f2a86891",
+  "product_ID": "37e5a646-18c0-4b56-b51b-d6a05e276fe3",
+  "quantity": 1,
+  "unitPrice": 39.99,
+  "totalPrice": 30
+}
+
+==================================================================
+
+RESPONSES:
+===================
+
+{
+	"@odata.context": "$metadata#Users/$entity",
+	"ID": "2efc1cae-c30e-4470-a8f5-ff56718eca3b",
+	"mobile": "9876543210",
+	"username": "john_doe"
+}
+
+
+---
+{
+	"@odata.context": "$metadata#Carts/$entity",
+	"ID": "0abb1fba-7802-43a7-8d82-adfec38f079b",
+	"createdAt": "2026-01-07T04:55:03.276Z",
+	"deliveryCost": 30,
+	"totalAmount": 0,
+	"user_ID": "2efc1cae-c30e-4470-a8f5-ff56718eca3b"
+}
+---
+
+{
+	"@odata.context": "$metadata#CartItems/$entity",
+	"ID": "1294e3b3-55ff-4b18-a974-6590cd07cd00",
+	"cart_ID": "0abb1fba-7802-43a7-8d82-adfec38f079b",
+	"product_ID": "37e5a646-18c0-4b56-b51b-d6a05e276fe3",
+	"quantity": 1,
+	"totalPrice": 30,
+	"unitPrice": 39.99
+}
+
+{
+	"@odata.context": "$metadata#CartItems/$entity",
+	"ID": "c71dc34e-2189-40e9-81ac-2bcf6d686a3c",
+	"cart_ID": "0abb1fba-7802-43a7-8d82-adfec38f079b",
+	"product_ID": "2c9dab72-f147-41ad-8ab2-586ff632feb0",
+	"quantity": 3,
+	"totalPrice": 2997,
+	"unitPrice": 999
+}
+{
+	"@odata.context": "$metadata#CartItems/$entity",
+	"ID": "e7a7857b-a64f-47d6-8c83-a84f84117138",
+	"cart_ID": "0abb1fba-7802-43a7-8d82-adfec38f079b",
+	"product_ID": "0433a4e5-630f-4266-b4d3-dd53396c8e3b",
+	"quantity": 2,
+	"totalPrice": 1398,
+	"unitPrice": 699
+}

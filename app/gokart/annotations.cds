@@ -1,0 +1,1 @@
+using GoKartService as service from '../../srv/gokartservice';
